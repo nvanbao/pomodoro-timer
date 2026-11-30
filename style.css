@@ -49,6 +49,42 @@ body{
     margin: 0;
 }
 
+.task-box {
+    display: flex;
+    gap: 6px;
+    margin: 14px 0 6px;
+}
+
+#task-input {
+    flex: 1;
+    padding: 8px 12px;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    background: #ffffff;
+    color: #44403c;
+}
+
+#task-input:focus {
+    outline: none;
+    border-color: #dc2626;
+    box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.2);
+}
+
+#task-clear {
+    padding: 6px 12px;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    background: #fee2e2;
+    color: #7f1d1d;
+    font-size: 0.95rem;
+    cursor: pointer;
+}
+
+#task-clear:hover {
+    background: #fecaca;
+}
+
 #theme-toggle {
     position: absolute;
     right: 0;
@@ -318,4 +354,25 @@ body.dark #test-sound {
 
 body.dark #theme-toggle:hover {
     background: rgba(255, 255, 255, 0.1);
+}
+
+body.dark #task-input {
+    background: #1c1917;
+    color: #fafaf9;
+    border-color: #57534e;
+}
+
+body.dark #task-input:focus {
+    border-color: #f87171;
+    box-shadow: 0 0 0 2px rgba(248, 113, 113, 0.2);
+}
+
+body.dark #task-clear {
+    background: #44403c;
+    color: #fecaca;
+    border-color: #57534e;
+}
+
+body.dark #task-clear:hover {
+    background: #57534e;
 }
