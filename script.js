@@ -115,6 +115,36 @@ function saveSessions(count) {
     }
 }
 
+const HISTORY_KEY = "pomodoro-history";
+
+function loadHistory() {
+    try {
+        const raw = JSON.parse(localStorage.getItem(HISTORY_KEY));
+        return Array.isArray(raw) ? raw : [];
+    } catch (error) {
+        return [];
+    }
+}
+
+function recordSessionHistory() {
+    const history = loadHistory();
+    const today = todayString();
+    const existing = history.find((h) => h.date === today);
+    if (existing) {
+        existing.count = completedSessions;
+        existing.minutes = completedSessions * MODES.focus.minutes;
+    } else {
+        history.unshift({
+            date: today,
+            count: completedSessions,
+            minutes: completedSessions * MODES.focus.minutes,
+        });
+    }
+    try {
+        localStorage.setItem(HISTORY_KEY, JSON.stringify(history.slice(0, 30)));
+    } catch (e) {}
+}
+
 let completedSessions = loadSessions();
 
 function formatTime(totalSeconds) {
@@ -237,6 +267,7 @@ function finishSession() {
     if (currentMode === "focus") {
         completedSessions += 1;
         saveSessions(completedSessions);
+        recordSessionHistory();
         updateStatsUI();
         const next = completedSessions % 4 === 0 ? "long" : "short";
         setMode(next);
