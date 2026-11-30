@@ -20,6 +20,8 @@ const testSoundBtn = document.getElementById("test-sound");
 const themeToggle = document.getElementById("theme-toggle");
 const taskInput = document.getElementById("task-input");
 const taskClearBtn = document.getElementById("task-clear");
+const historyList = document.getElementById("history-list");
+const clearHistoryBtn = document.getElementById("clear-history");
 const minuteInputs = {
     focus: document.getElementById("minutes-focus"),
     short: document.getElementById("minutes-short"),
@@ -143,6 +145,22 @@ function recordSessionHistory() {
     try {
         localStorage.setItem(HISTORY_KEY, JSON.stringify(history.slice(0, 30)));
     } catch (e) {}
+}
+
+function renderHistory() {
+    if (!historyList) return;
+    const history = loadHistory();
+    if (history.length === 0) {
+        historyList.innerHTML = "<li><span>Chưa có lịch sử phiên làm việc</span></li>";
+        return;
+    }
+    historyList.innerHTML = history
+        .slice(0, 7)
+        .map(
+            (item) =>
+                `<li><span>📅 ${item.date}</span><span><strong>${item.count}</strong> phiên (${item.minutes}p)</span></li>`
+        )
+        .join("");
 }
 
 let completedSessions = loadSessions();
@@ -269,6 +287,7 @@ function finishSession() {
         saveSessions(completedSessions);
         recordSessionHistory();
         updateStatsUI();
+        renderHistory();
         const next = completedSessions % 4 === 0 ? "long" : "short";
         setMode(next);
         const msg = `Hết giờ tập trung! Đến lúc ${MODES[next].label.toLowerCase()}.`;
@@ -316,8 +335,20 @@ function updateStatsUI() {
     if (totalMinutesEl) totalMinutesEl.textContent = completedSessions * MODES.focus.minutes;
 }
 
+if (clearHistoryBtn) {
+    clearHistoryBtn.addEventListener("click", () => {
+        if (confirm("Bạn có chắc chắn muốn xóa toàn bộ lịch sử?")) {
+            try {
+                localStorage.removeItem(HISTORY_KEY);
+            } catch (e) {}
+            renderHistory();
+        }
+    });
+}
+
 render();
 updateStatsUI();
+renderHistory();
 
 document.getElementById("start").addEventListener("click", start);
 document.getElementById("pause").addEventListener("click", stop);
