@@ -11,6 +11,7 @@ const progressEl = document.getElementById("progress-bar");
 const modeButtons = document.querySelectorAll("[data-mode]");
 const soundToggle = document.getElementById("sound-toggle");
 const notificationToggle = document.getElementById("notification-toggle");
+const autostartToggle = document.getElementById("autostart-toggle");
 const soundTypeSelect = document.getElementById("sound-type");
 const soundVolumeInput = document.getElementById("sound-volume");
 const volumeVal = document.getElementById("volume-val");
@@ -38,6 +39,7 @@ function saveSettings() {
     const data = {
         sound: soundToggle.checked,
         notification: notificationToggle.checked,
+        autostart: autostartToggle ? autostartToggle.checked : false,
         soundType: soundTypeSelect.value,
         volume: soundVolumeInput ? Number(soundVolumeInput.value) : 80,
     };
@@ -66,6 +68,10 @@ Object.keys(MODES).forEach((mode) => {
 });
 soundToggle.checked = savedSettings.sound !== false;
 notificationToggle.checked = savedSettings.notification === true;
+if (autostartToggle) {
+    autostartToggle.checked = savedSettings.autostart === true;
+    autostartToggle.addEventListener("change", saveSettings);
+}
 soundTypeSelect.value = savedSettings.soundType || "beep";
 if (soundVolumeInput) {
     soundVolumeInput.value = savedSettings.volume !== undefined ? savedSettings.volume : 80;
@@ -241,6 +247,11 @@ function finishSession() {
         const msg = "Hết giờ nghỉ! Quay lại tập trung nào.";
         statusEl.textContent = msg;
         showNotification("Pomodoro Timer", msg);
+    }
+    if (autostartToggle && autostartToggle.checked) {
+        setTimeout(() => {
+            if (timerId === null) start();
+        }, 800);
     }
 }
 

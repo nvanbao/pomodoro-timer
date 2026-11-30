@@ -235,7 +235,8 @@ button:hover {
 }
 
 .settings .sound,
-.settings .notification {
+.settings .notification,
+.settings .autostart {
     justify-content: flex-start;
     gap: 8px;
 }
