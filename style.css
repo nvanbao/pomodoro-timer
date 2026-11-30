@@ -240,6 +240,18 @@ button:hover {
     gap: 8px;
 }
 
+.settings .sound-volume {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.settings input[type="range"] {
+    width: 140px;
+    accent-color: #dc2626;
+    cursor: pointer;
+}
+
 .settings .sound-row {
     display: flex;
     gap: 6px;
