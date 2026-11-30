@@ -14,6 +14,8 @@ const notificationToggle = document.getElementById("notification-toggle");
 const soundTypeSelect = document.getElementById("sound-type");
 const testSoundBtn = document.getElementById("test-sound");
 const themeToggle = document.getElementById("theme-toggle");
+const taskInput = document.getElementById("task-input");
+const taskClearBtn = document.getElementById("task-clear");
 const minuteInputs = {
     focus: document.getElementById("minutes-focus"),
     short: document.getElementById("minutes-short"),
@@ -106,7 +108,9 @@ function formatTime(totalSeconds) {
 function render() {
     const time = formatTime(remainingSeconds);
     timeEl.textContent = time;
-    document.title = `${time} - ${MODES[currentMode].label}`;
+    const taskName = taskInput && taskInput.value.trim();
+    const taskPrefix = taskName ? `[${taskName}] ` : "";
+    document.title = `${taskPrefix}${time} - ${MODES[currentMode].label}`;
     const percent = ((totalSeconds - remainingSeconds) / totalSeconds) * 100;
     progressEl.style.width = `${Math.min(100, Math.max(0, percent))}%`;
     modeButtons.forEach((btn) => {
@@ -226,6 +230,30 @@ function finishSession() {
         statusEl.textContent = msg;
         showNotification("Pomodoro Timer", msg);
     }
+}
+
+const TASK_KEY = "pomodoro-current-task";
+if (taskInput) {
+    try {
+        taskInput.value = localStorage.getItem(TASK_KEY) || "";
+    } catch (e) {}
+    taskInput.addEventListener("input", () => {
+        try {
+            localStorage.setItem(TASK_KEY, taskInput.value.trim());
+        } catch (e) {}
+        render();
+    });
+}
+if (taskClearBtn) {
+    taskClearBtn.addEventListener("click", () => {
+        if (taskInput) {
+            taskInput.value = "";
+            try {
+                localStorage.removeItem(TASK_KEY);
+            } catch (e) {}
+            render();
+        }
+    });
 }
 
 render();
