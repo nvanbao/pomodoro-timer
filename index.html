@@ -29,7 +29,10 @@
             <button id="reset">Đặt lại</button>
         </div>
         <p id="status"></p>
-        <p>Số phiên đã hoàn thành :<span id="count">0</span></p>
+        <div class="stats-row">
+            <p>Số phiên hoàn thành hôm nay: <span id="count">0</span></p>
+            <p>Thời gian tập trung: <span id="total-minutes">0</span> phút</p>
+        </div>
         <section class="settings">
             <h2>Cài đặt</h2>
             <label>Tập trung (phút) <input id="minutes-focus" type="number" min="1" max="120" value="25"></label>

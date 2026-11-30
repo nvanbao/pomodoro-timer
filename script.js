@@ -7,6 +7,7 @@ const MODES = {
 const timeEl = document.getElementById("time");
 const statusEl = document.getElementById("status");
 const countEl = document.getElementById("count");
+const totalMinutesEl = document.getElementById("total-minutes");
 const progressEl = document.getElementById("progress-bar");
 const modeButtons = document.querySelectorAll("[data-mode]");
 const soundToggle = document.getElementById("sound-toggle");
@@ -235,8 +236,8 @@ function finishSession() {
     }
     if (currentMode === "focus") {
         completedSessions += 1;
-        countEl.textContent = completedSessions;
         saveSessions(completedSessions);
+        updateStatsUI();
         const next = completedSessions % 4 === 0 ? "long" : "short";
         setMode(next);
         const msg = `Hết giờ tập trung! Đến lúc ${MODES[next].label.toLowerCase()}.`;
@@ -279,8 +280,13 @@ if (taskClearBtn) {
     });
 }
 
+function updateStatsUI() {
+    if (countEl) countEl.textContent = completedSessions;
+    if (totalMinutesEl) totalMinutesEl.textContent = completedSessions * MODES.focus.minutes;
+}
+
 render();
-countEl.textContent = completedSessions;
+updateStatsUI();
 
 document.getElementById("start").addEventListener("click", start);
 document.getElementById("pause").addEventListener("click", stop);

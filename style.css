@@ -156,6 +156,24 @@ button:hover {
     color: #6b7280;
 }
 
+.stats-row {
+    margin: 12px 0;
+    font-size: 0.95rem;
+}
+
+.stats-row p {
+    margin: 4px 0;
+}
+
+.stats-row span {
+    font-weight: bold;
+    color: #dc2626;
+}
+
+body.dark .stats-row span {
+    color: #fca5a5;
+}
+
 @media (prefers-color-scheme: dark) {
     body {
         background: #1c1917;
