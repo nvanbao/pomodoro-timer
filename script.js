@@ -12,6 +12,8 @@ const modeButtons = document.querySelectorAll("[data-mode]");
 const soundToggle = document.getElementById("sound-toggle");
 const notificationToggle = document.getElementById("notification-toggle");
 const soundTypeSelect = document.getElementById("sound-type");
+const soundVolumeInput = document.getElementById("sound-volume");
+const volumeVal = document.getElementById("volume-val");
 const testSoundBtn = document.getElementById("test-sound");
 const themeToggle = document.getElementById("theme-toggle");
 const taskInput = document.getElementById("task-input");
@@ -37,6 +39,7 @@ function saveSettings() {
         sound: soundToggle.checked,
         notification: notificationToggle.checked,
         soundType: soundTypeSelect.value,
+        volume: soundVolumeInput ? Number(soundVolumeInput.value) : 80,
     };
     Object.keys(MODES).forEach((mode) => {
         data[mode] = MODES[mode].minutes;
@@ -64,6 +67,14 @@ Object.keys(MODES).forEach((mode) => {
 soundToggle.checked = savedSettings.sound !== false;
 notificationToggle.checked = savedSettings.notification === true;
 soundTypeSelect.value = savedSettings.soundType || "beep";
+if (soundVolumeInput) {
+    soundVolumeInput.value = savedSettings.volume !== undefined ? savedSettings.volume : 80;
+    if (volumeVal) volumeVal.textContent = `${soundVolumeInput.value}%`;
+    soundVolumeInput.addEventListener("input", () => {
+        if (volumeVal) volumeVal.textContent = `${soundVolumeInput.value}%`;
+        saveSettings();
+    });
+}
 
 let currentMode = "focus";
 let remainingSeconds = MODES[currentMode].minutes * 60;
@@ -152,6 +163,7 @@ function playBeep(force = false) {
         const AudioContextClass = window.AudioContext || window.webkitAudioContext;
         const ctx = new AudioContextClass();
         const type = soundTypeSelect ? soundTypeSelect.value : "beep";
+        const vol = (soundVolumeInput ? Number(soundVolumeInput.value) : 80) / 100;
 
         if (type === "chime") {
             const now = ctx.currentTime;
@@ -162,7 +174,7 @@ function playBeep(force = false) {
                 gain.connect(ctx.destination);
                 osc.frequency.value = freq;
                 const startAt = now + i * 0.15;
-                gain.gain.setValueAtTime(0.2, startAt);
+                gain.gain.setValueAtTime(0.25 * vol, startAt);
                 gain.gain.exponentialRampToValueAtTime(0.001, startAt + 0.6);
                 osc.start(startAt);
                 osc.stop(startAt + 0.6);
@@ -174,7 +186,7 @@ function playBeep(force = false) {
             osc.connect(gain);
             gain.connect(ctx.destination);
             osc.frequency.value = 440;
-            gain.gain.setValueAtTime(0.25, ctx.currentTime);
+            gain.gain.setValueAtTime(0.3 * vol, ctx.currentTime);
             gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 1.0);
             osc.start();
             osc.stop(ctx.currentTime + 1.0);
@@ -184,7 +196,7 @@ function playBeep(force = false) {
             osc.connect(gain);
             gain.connect(ctx.destination);
             osc.frequency.value = 880;
-            gain.gain.setValueAtTime(0.2, ctx.currentTime);
+            gain.gain.setValueAtTime(0.25 * vol, ctx.currentTime);
             gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.8);
             osc.start();
             osc.stop(ctx.currentTime + 0.8);
