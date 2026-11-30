@@ -33,6 +33,13 @@
             <p>Số phiên hoàn thành hôm nay: <span id="count">0</span></p>
             <p>Thời gian tập trung: <span id="total-minutes">0</span> phút</p>
         </div>
+        <details class="history-details">
+            <summary>Lịch sử 7 ngày gần nhất</summary>
+            <div id="history-container">
+                <ul id="history-list"></ul>
+                <button type="button" id="clear-history">Xóa lịch sử</button>
+            </div>
+        </details>
         <section class="settings">
             <h2>Cài đặt</h2>
             <label>Tập trung (phút) <input id="minutes-focus" type="number" min="1" max="120" value="25"></label>
