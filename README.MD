@@ -14,10 +14,10 @@
 - Nút chuyển đổi giao diện Sáng / Tối (Dark/Light mode) thủ công kèm hỗ trợ cài đặt hệ thống
 - Hiệu ứng thị giác nhấp nháy nổi bật khi kết thúc phiên
 - Hiển thị thời gian còn lại ngay trên tiêu đề tab
-- Thống kê chi tiết: số phiên hoàn thành và tổng số phút tập trung trong ngày
+- Thống kê chi tiết: số phiên hoàn thành và tổng số phút tập trung trong ngày (kèm nút đặt lại hôm nay)
 - Bảng lịch sử phiên làm việc 7 ngày gần nhất kèm nút xóa lịch sử
 - Chạy đúng giờ kể cả khi tab bị ẩn
-- Phím tắt: `P` hoặc `Space` bật/tắt, `R` đặt lại, `1` `2` `3` đổi chế độ
+- Phím tắt: `P` hoặc `Space` bật/tắt, `R` đặt lại, `1` `2` `3` đổi chế độ (hiển thị gợi ý trực tiếp trên giao diện)
 - Cảnh báo khi đóng tab lúc đang đếm
 
 ## Cách chạy
