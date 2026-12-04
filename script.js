@@ -22,6 +22,7 @@ const taskInput = document.getElementById("task-input");
 const taskClearBtn = document.getElementById("task-clear");
 const historyList = document.getElementById("history-list");
 const clearHistoryBtn = document.getElementById("clear-history");
+const resetTodayBtn = document.getElementById("reset-today");
 const minuteInputs = {
     focus: document.getElementById("minutes-focus"),
     short: document.getElementById("minutes-short"),
@@ -342,6 +343,17 @@ if (clearHistoryBtn) {
                 localStorage.removeItem(HISTORY_KEY);
             } catch (e) {}
             renderHistory();
+        }
+    });
+}
+
+if (resetTodayBtn) {
+    resetTodayBtn.addEventListener("click", () => {
+        if (completedSessions === 0) return;
+        if (confirm("Đặt lại số phiên hoàn thành hôm nay về 0?")) {
+            completedSessions = 0;
+            saveSessions(0);
+            updateStatsUI();
         }
     });
 }

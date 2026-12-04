@@ -478,3 +478,50 @@ body.dark #clear-history {
 body.dark #clear-history:hover {
     background: #57534e;
 }
+
+#reset-today {
+    margin-top: 6px;
+    padding: 4px 10px;
+    font-size: 0.8rem;
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+#reset-today:hover {
+    background: #fecaca;
+}
+
+.shortcuts-hint {
+    margin: 16px 0 0;
+    font-size: 0.78rem;
+    color: #78716c;
+    line-height: 1.5;
+}
+
+.shortcuts-hint kbd {
+    padding: 1px 5px;
+    border: 1px solid #fecaca;
+    border-radius: 4px;
+    background: #fff5f5;
+    font-family: monospace;
+    font-size: 0.75rem;
+}
+
+body.dark #reset-today {
+    background: #44403c;
+    color: #fca5a5;
+}
+
+body.dark #reset-today:hover {
+    background: #57534e;
+}
+
+body.dark .shortcuts-hint {
+    color: #a8a29e;
+}
+
+body.dark .shortcuts-hint kbd {
+    background: #1c1917;
+    border-color: #57534e;
+    color: #fafaf9;
+}
