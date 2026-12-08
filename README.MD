@@ -17,7 +17,7 @@
 - Thống kê chi tiết: số phiên hoàn thành và tổng số phút tập trung trong ngày (kèm nút đặt lại hôm nay)
 - Bảng lịch sử phiên làm việc 7 ngày gần nhất kèm nút xóa lịch sử
 - Chạy đúng giờ kể cả khi tab bị ẩn
-- Phím tắt: `P` hoặc `Space` bật/tắt, `R` đặt lại, `1` `2` `3` đổi chế độ (hiển thị gợi ý trực tiếp trên giao diện)
+- Phím tắt: `P` hoặc `Space` bật/tắt, `R` đặt lại, `M` bật/tắt âm báo, `1` `2` `3` đổi chế độ (hiển thị gợi ý trực tiếp trên giao diện)
 - Cảnh báo khi đóng tab lúc đang đếm
 
 ## Cách chạy
