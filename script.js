@@ -419,6 +419,10 @@ document.addEventListener("keydown", (event) => {
         setMode("short");
     } else if (event.key === "3") {
         setMode("long");
+    } else if (event.key === "m" || event.key === "M") {
+        soundToggle.checked = !soundToggle.checked;
+        saveSettings();
+        statusEl.textContent = soundToggle.checked ? "Đã bật âm báo." : "Đã tắt âm báo.";
     }
 });
 
